@@ -71,6 +71,7 @@ description: "Decisions: Proposed, Accepted, Rejected, Superseded"
 - [Releases of the npm package](tooling/2026-11-20-package-releases.md): A release of the npm package is a step: it raises the version in `package.json` and in `README.md`, the release commit on `main` gets the tag `v<version>`, and the owner publishes it; `spec-v<version>` only when the specification changes. (2026-11-20)
 - [`README.md` commands without a version](tooling/2026-11-20-readme-commands-without-version.md): The `npx` commands in `README.md` run the latest version of the package, without a version; the `Stop` hook keeps the exact version, which `README.md` names for a setup without `init`. (2026-11-20)
 - [Code style of the tools](repository/2026-11-20-tools-code-style.md): The code of the tools is formatted and linted by Biome, a pinned devDependency run in `npm run check`: four-space indentation, lines up to 120 characters, the recommended lint rules. (2026-11-20)
+- [Conventional Commits](repository/2026-11-24-conventional-commits.md): Commit messages and PR titles in this repository follow Conventional Commits 1.0.0, with a fixed list of types and the area of the repository as the scope, checked in the review, without a tool. (2026-11-24)
 
 ## Superseded
 

@@ -47,6 +47,20 @@ The documentation of this repository, including everything in `.brain/`, is in E
 
 Source: [decisions/repository/2026-11-17-dotbrain-docs-in-english.md](.brain/decisions/repository/2026-11-17-dotbrain-docs-in-english.md)
 
+### Conventional Commits
+
+Commit messages and PR titles follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/): `type(scope): description`, the description in lowercase, in the imperative, without a final period.
+
+- Types: `feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`.
+- Scope, optional: the area changed, `brain`, `spec`, `templates`, `tools` or `conformance`; none when the change spans several.
+- A step goes in the description: `docs(brain): agree step 12`, `fix(tools): stage 1 of step 12, …`.
+- A change incompatible with the published specification or CLI has `!` after the type and a `BREAKING CHANGE:` footer.
+- A release commit is `chore(release): <version>`.
+
+The history before this decision is not rewritten; merge commits made by GitHub stay as they are.
+
+Source: [decisions/repository/2026-11-24-conventional-commits.md](.brain/decisions/repository/2026-11-24-conventional-commits.md)
+
 ## Rules for specific files
 
 - `.brain/decisions/**`: [Decisions as ADRs, a generated list](.brain/decisions/model/2026-10-28-decisions-as-adr.md)
