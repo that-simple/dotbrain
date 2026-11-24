@@ -72,6 +72,7 @@ description: "Decisions: Proposed, Accepted, Rejected, Superseded"
 - [`README.md` commands without a version](tooling/2026-11-20-readme-commands-without-version.md): The `npx` commands in `README.md` run the latest version of the package, without a version; the `Stop` hook keeps the exact version, which `README.md` names for a setup without `init`. (2026-11-20)
 - [Code style of the tools](repository/2026-11-20-tools-code-style.md): The code of the tools is formatted and linted by Biome, a pinned devDependency run in `npm run check`: four-space indentation, lines up to 120 characters, the recommended lint rules. (2026-11-20)
 - [Conventional Commits](repository/2026-11-24-conventional-commits.md): Commit messages and PR titles in this repository follow Conventional Commits 1.0.0, with a fixed list of types and the area of the repository as the scope, checked in the review, without a tool. (2026-11-24)
+- [Conventional Commits in the starter](setup/2026-11-24-starter-conventional-commits.md): The starter template offers a decision with `apply: always` on Conventional Commits from its own template, written by default: `init` and the procedure ask, with the answer `yes` by default. (2026-11-24)
 
 ## Superseded
 
