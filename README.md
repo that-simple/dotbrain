@@ -58,7 +58,7 @@ A brain is set up in one of two ways:
   npx --yes @that-simple/dotbrain init path/to/your-repo
   ```
 
-  `init` asks questions in turn: the name of the brain, the language, the owner, a description of the project, the languages of the work, the order of work and whether steps are named by the keys of tickets. Then it builds the skeleton of the brain and leaves a `DOTBRAIN-SETUP.md` file with an instruction for the agent. The agent finishes the setup according to it (translation, code scan, architecture draft) and deletes this file.
+  `init` asks questions in turn: the name of the brain, the language, the owner, a description of the project, the languages of the work, the order of work, whether steps are named by the keys of tickets and whether commits follow Conventional Commits. Then it builds the skeleton of the brain and leaves a `DOTBRAIN-SETUP.md` file with an instruction for the agent. The agent finishes the setup according to it (translation, code scan, architecture draft) and deletes this file.
 
 ## Tools
 
