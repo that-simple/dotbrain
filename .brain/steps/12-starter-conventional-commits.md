@@ -1,11 +1,11 @@
 ---
-status: draft
+status: agreed
 description: "A brain set up by `init` or by the starter procedure has, by default, a decision with `apply: always` on Conventional Commits in its managed block; with the answer `no` it has none."
 ---
 # Step 12: Conventional Commits in the starter
 
 <!-- BEGIN:dotbrain status -->
-Status: `draft`
+Status: `agreed`
 <!-- END:dotbrain status -->
 
 The owner asked that projects set up with dotbrain use Conventional Commits by default, as this repository does (conversation with the agent, 2026-11-24).

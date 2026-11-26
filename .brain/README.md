@@ -47,7 +47,7 @@ The list of documents is generated from their `description` ([decision](decision
 - [09-tools-code-quality.md](steps/09-tools-code-quality.md): The code of the tools has one checked style (Biome, four spaces), modules with one responsibility each, and the faults found in a review fixed, with the behavior of the CLI unchanged. (`done`)
 - [10-tools-review-fixes.md](steps/10-tools-review-fixes.md): `init` stops before writing anything when git ignores a file `index` must read, accepts every real date, and reports each out-of-date view once; a test covers each fix. (`done`)
 - [11-release-1-0-1.md](steps/11-release-1-0-1.md): `@that-simple/dotbrain@1.0.1` is on npm with the fixes of steps 9 and 10, tagged `v1.0.1` on `main`; the specification stays at 1.0.0. (`done`)
-- [12-starter-conventional-commits.md](steps/12-starter-conventional-commits.md): A brain set up by `init` or by the starter procedure has, by default, a decision with `apply: always` on Conventional Commits in its managed block; with the answer `no` it has none. (`draft`)
+- [12-starter-conventional-commits.md](steps/12-starter-conventional-commits.md): A brain set up by `init` or by the starter procedure has, by default, a decision with `apply: always` on Conventional Commits in its managed block; with the answer `no` it has none. (`agreed`)
 <!-- END:dotbrain index -->
 
 ## Steps
