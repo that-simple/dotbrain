@@ -21,6 +21,7 @@ const ANSWERS: Answers = {
     languages: "English",
     order: "with-the-work",
     "step-ids": "no",
+    "conventional-commits": "yes",
     date: "2026-11-12",
 };
 

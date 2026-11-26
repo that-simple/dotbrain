@@ -14,6 +14,7 @@ A brain is set up in an existing or new code repository from one starter templat
 | Decision on the languages of the work with `apply: always` in `decisions/process/` | [templates/languages.md](../../templates/languages.md) |
 | Decision on the order of work with `apply: always`: brain with the work (default) or in a separate PR before the work | [templates/order-of-work.md](../../templates/order-of-work.md), [templates/order-of-work-before.md](../../templates/order-of-work-before.md) |
 | Optionally, a decision on steps named by the keys of tickets with `apply: always` | [templates/step-ids.md](../../templates/step-ids.md) |
+| By default, a decision on Conventional Commits in commit messages and pull request titles with `apply: always`; none with the answer `no` ([decision](../decisions/setup/2026-11-24-starter-conventional-commits.md)) | [templates/conventional-commits.md](../../templates/conventional-commits.md) |
 | Optionally, the roadmap, risks and `architecture/overview.md` | document templates |
 | Managed block in `CLAUDE.md`, `AGENTS.md` and `.github/copilot-instructions.md` | [templates/managed-block.md](../../templates/managed-block.md) |
 | Subagent of the review against the brain for Claude Code | [templates/brain-review.md](../../templates/brain-review.md) |
@@ -28,7 +29,7 @@ The procedure has two parts. The skeleton:
 
 1. The name of the brain, the language (the `sections` map is made by translating the labels, [languages.md](languages.md)), the owner and one sentence about the project.
 2. The index and the decision list.
-3. The first decisions: the languages of the work, the order of work and, when the team wants it, steps named by the keys of tickets ([decision](../decisions/model/2026-11-05-step-ids-from-tracker.md)).
+3. The first decisions: the languages of the work, the order of work and, when the team wants it, steps named by the keys of tickets ([decision](../decisions/model/2026-11-05-step-ids-from-tracker.md)), and, unless the team answers `no`, Conventional Commits ([decision](../decisions/setup/2026-11-24-starter-conventional-commits.md)).
 4. The index block, instruction files with the managed block and their rule files of the brain, the review subagent and the hook with `lint` for Claude Code.
 
 Finishing the setup:

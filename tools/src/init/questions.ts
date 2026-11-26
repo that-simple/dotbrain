@@ -101,6 +101,14 @@ export const QUESTIONS: Question[] = [
         check: oneOf(["no", "yes"]),
     },
     {
+        key: "conventional-commits",
+        prompt: "Do commit messages and pull request titles follow Conventional Commits",
+        asked: true,
+        choices: ["yes", "no"],
+        default: () => "yes",
+        check: oneOf(["yes", "no"]),
+    },
+    {
         key: "date",
         prompt: "Date of the first decisions (YYYY-MM-DD)",
         asked: false,

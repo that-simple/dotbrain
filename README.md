@@ -83,6 +83,7 @@ Answer keys:
 - `name`, `lang`, `owner`, `description`, `languages`;
 - `order`: `with-the-work` or `before-the-work`;
 - `step-ids`: `no` or `yes`;
+- `conventional-commits`: `yes` or `no`, `yes` by default;
 - `date`: the date of the first decisions, today by default.
 
 ## Contents of the repository

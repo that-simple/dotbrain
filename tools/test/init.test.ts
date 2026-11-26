@@ -1,7 +1,7 @@
 // `init`: the wizard and the skeleton it writes (step 3, stage 1).
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, mock, test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -25,6 +25,7 @@ const ANSWERS: Answers = {
     languages: "English",
     order: "with-the-work",
     "step-ids": "no",
+    "conventional-commits": "yes",
     date: "2026-11-12",
 };
 
@@ -50,6 +51,7 @@ test("in an empty repository the skeleton is valid and points the agent to the s
         ".brain/decisions/README.md",
         ".brain/decisions/process/2026-11-12-languages.md",
         ".brain/decisions/process/2026-11-12-order-of-work.md",
+        ".brain/decisions/process/2026-11-12-conventional-commits.md",
         ".claude/agents/brain-review.md",
         CLAUDE_SETTINGS,
         SETUP_FILE,
@@ -75,7 +77,10 @@ test("in an empty repository the skeleton is valid and points the agent to the s
     for (const f of INSTRUCTION_FILES) {
         const text = files.get(f)!;
         assert.match(text, /^# notes-api\n\n<!-- BEGIN:dotbrain 1\.0\.0 -->/);
-        assert.match(text, /### Languages of the work[\s\S]*### Brain changes with the work/);
+        assert.match(
+            text,
+            /### Conventional Commits[\s\S]*### Languages of the work[\s\S]*### Brain changes with the work/,
+        );
         assert.match(
             text,
             /<!-- END:dotbrain -->\n\nSetting up the brain is not finished: follow \[DOTBRAIN-SETUP\.md\]\((\.\.\/)?DOTBRAIN-SETUP\.md\)/,
@@ -100,9 +105,16 @@ test("in a repository with code the code is left alone", () => {
     for (const [p, c] of Object.entries(code)) assert.equal(readFileSync(join(root, p), "utf8"), c);
 });
 
-test("ticket keys, the order of work before the work and a brain in Polish give a valid brain", () => {
+test("ticket keys, the order of work before the work, no Conventional Commits and a brain in Polish give a valid brain", () => {
     const root = repo();
-    scaffold(root, { ...ANSWERS, lang: "pl", order: "before-the-work", "step-ids": "yes", owner: 'Zespół "API"' });
+    scaffold(root, {
+        ...ANSWERS,
+        lang: "pl",
+        order: "before-the-work",
+        "step-ids": "yes",
+        "conventional-commits": "no",
+        owner: 'Zespół "API"',
+    });
     assertValid(root);
     const decision = readFileSync(join(root, ".brain/decisions/process/2026-11-12-step-ids.md"), "utf8");
     assert.match(decision, /^---\nstatus: accepted\ndecided: 2026-11-12\napply: always\n/);
@@ -111,8 +123,12 @@ test("ticket keys, the order of work before the work and a brain in Polish give 
     const readme = readFileSync(join(root, ".brain/README.md"), "utf8");
     assert.match(readme, /^owner: "Zespół \\"API\\""$/m);
     assert.match(readme, /^sections:\n {2}goal: Goal\n/m);
-    for (const f of INSTRUCTION_FILES)
-        assert.match(readFileSync(join(root, f), "utf8"), /### Steps named by ticket keys/);
+    assert.ok(!existsSync(join(root, ".brain/decisions/process/2026-11-12-conventional-commits.md")));
+    for (const f of INSTRUCTION_FILES) {
+        const text = readFileSync(join(root, f), "utf8");
+        assert.match(text, /### Steps named by ticket keys/);
+        assert.doesNotMatch(text, /Conventional Commits/);
+    }
 });
 
 test("in a repository with a brain init fails and changes no file", () => {
@@ -159,6 +175,7 @@ test("the wizard asks one question at a time, rejects a wrong answer with its re
         "later",
         "with-the-work",
         "",
+        "",
         "y",
     ];
     const input = `${typed.join("\n")}\n`;
@@ -192,7 +209,7 @@ test("answers without questions are checked, and declining the summary writes no
     const noDescription = cli([root, "--yes"]);
     assert.equal(noDescription.status, 2);
     assert.match(noDescription.stderr, /no answer for description/);
-    const declined = cli([root, "--date=2026-11-12"], "\n\n\nA.\n\n\n\nn\n");
+    const declined = cli([root, "--date=2026-11-12"], "\n\n\nA.\n\n\n\n\nn\n");
     assert.equal(declined.status, 1);
     assert.deepEqual([...snapshot(root).keys()], []);
 });

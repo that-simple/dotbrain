@@ -85,6 +85,8 @@ export function plan(a: Answers, templates: string): Plan {
         decision("order-of-work", a.order === "before-the-work" ? "order-of-work-before.md" : "order-of-work.md"),
     ];
     if (a["step-ids"] === "yes") decisions.push(decision("step-ids", "step-ids.md"));
+    if (a["conventional-commits"] === "yes")
+        decisions.push(decision("conventional-commits", "conventional-commits.md"));
     created.set(".claude/agents/brain-review.md", readTemplate(templates, "brain-review.md"));
     return { created, decisions };
 }

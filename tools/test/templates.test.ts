@@ -1,10 +1,12 @@
 // The managed block and the rule file of the brain of the starter are the two parts of the
-// compact form of the contract in the specification.
+// compact form of the contract in the specification; the starter's templates of rules keep to their budget.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { brainWorkForm, compactForm } from "../src/contract.ts";
+import { sectionContent, splitFrontmatter } from "../src/markdown.ts";
+import { wordCount } from "../src/rules.ts";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -48,4 +50,13 @@ test("the Claude Code settings of the starter are JSON with a Stop hook running 
         false,
         "no other placeholder or input redirection",
     );
+});
+
+test("the decision on Conventional Commits of the starter is a rule with `apply: always` within the budget of 150 words", () => {
+    const template = splitFrontmatter(readFileSync(`${ROOT}templates/conventional-commits.md`, "utf8"));
+    assert.equal(template.data.apply, "always");
+    const decision = sectionContent(template.body, "Decision");
+    assert.ok(decision, "the template has a Decision section");
+    const words = wordCount(decision);
+    assert.ok(words <= 150, `the Decision section has ${words} words, the budget is 150`);
 });
