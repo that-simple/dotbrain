@@ -1,11 +1,11 @@
 ---
-status: draft
+status: agreed
 description: "`@that-simple/dotbrain@1.1.0` is on npm with Conventional Commits in the starter from step 12, tagged `v1.1.0` on `main`; the specification stays at 1.0.0."
 ---
 # Step 13: release 1.1.0
 
 <!-- BEGIN:dotbrain status -->
-Status: `draft`
+Status: `agreed`
 <!-- END:dotbrain status -->
 
 Step [12](12-starter-conventional-commits.md) added the question on Conventional Commits to `init` and the starter procedure without changing the specification, and is on `main`; the published package `1.0.1` does not have it (conversation of the owner with the agent, 2026-11-26).
