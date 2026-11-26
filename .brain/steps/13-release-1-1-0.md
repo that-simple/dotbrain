@@ -1,11 +1,12 @@
 ---
-status: agreed
+status: in-progress
+assignee: [user:dkowcun]
 description: "`@that-simple/dotbrain@1.1.0` is on npm with Conventional Commits in the starter from step 12, tagged `v1.1.0` on `main`; the specification stays at 1.0.0."
 ---
 # Step 13: release 1.1.0
 
 <!-- BEGIN:dotbrain status -->
-Status: `agreed`
+Status: `in-progress` · Assignee: user:dkowcun
 <!-- END:dotbrain status -->
 
 Step [12](12-starter-conventional-commits.md) added the question on Conventional Commits to `init` and the starter procedure without changing the specification, and is on `main`; the published package `1.0.1` does not have it (conversation of the owner with the agent, 2026-11-26).
@@ -52,4 +53,8 @@ People who run `init` from npm are asked whether commits follow Conventional Com
 
 ## Open questions
 
-- With an answers file from before step 12, without the key `conventional-commits` and without `--yes`, `init` now asks the new question; with `--yes` it takes `yes`. Should `README.md` say so with the release? Proposed: no, the list of answer keys already describes the question, and the decision on releases keeps no changelog.
+- With an answers file from before step 12, without the key `conventional-commits` and without `--yes`, `init` now asks the new question; with `--yes` it takes `yes`. Should `README.md` say so with the release? Proposed: no, the list of answer keys already describes the question, and the decision on releases keeps no changelog. Answered: no, the owner accepted the plan of stage 1 with this answer (2026-11-26).
+
+## Log
+
+- 2026-11-26: Stage 1, ready for release. `package.json` and `package-lock.json` have the version `1.1.0`; `README.md` names the package `1.1.0` in its status and its Status section, the tarball `that-simple-dotbrain-1.1.0.tgz`, and `1.1.0` as the version of the hook of a setup without `init`. [tooling-and-distribution.md](../architecture/tooling-and-distribution.md) names the current version `1.1.0` with step 12, and [roadmap.md](../roadmap.md) names this step. The open question is answered: `README.md` gets no note on answers files from before step 12, as the owner accepted with the plan of this stage. `1.0.1` is left only where it names the history (step 11 and the examples in decisions). Checked: `npm run check` (54 tests including the test of the package, the conformance cases unchanged), and the tarball from `npm pack` installed into a temporary directory: `init --yes` in an empty repository writes `@that-simple/dotbrain@1.1.0 lint` into `.claude/settings.json`, `spec: 1.0.0` into `.brain/README.md` and `.brain/decisions/process/<date>-conventional-commits.md` with its rule in `CLAUDE.md`, with `lint` and `index --check` passing; `init --yes --conventional-commits=no` writes no such decision and no such rule, with `lint` and `index --check` passing.
