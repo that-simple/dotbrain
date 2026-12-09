@@ -1,10 +1,10 @@
 # dotbrain
 
-An open framework for working with AI agents in a code repository.
+An open framework for working with AI agents (vibecoding), complete from start to finish, with a person in the loop.
 
-Its core is the project's **brain**, a `.brain/` directory: the single source of truth for agents and people. Decisions are made in it before the work, knowledge about the project lives in it, and the work is planned in it as steps a person agrees. Agents and people work with it by one contract, and changes to the brain go through review together with the code.
+It structures the decisions, the architecture, the risks and the plan of the work of a project in its **brain**, a `.brain/` directory in the code repository: the context and the single source of truth for agents and people. A decision is made in the brain before the work, and the work starts when a person agrees its step. Agents and people work by one contract, and changes to the brain go through review together with the code.
 
-> **Status:** dotbrain 1.0: the specification 1.0.0 (tag `spec-v1.0.0`) and the npm package `@that-simple/dotbrain@1.1.0`. So far it has been checked live only with Claude Code.
+> **Status:** the specification 1.0.0 (tag `spec-v1.0.0`) and the npm package `@that-simple/dotbrain@1.1.0`. So far it has been checked live only with Claude Code.
 
 ## How it works
 

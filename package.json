@@ -2,7 +2,7 @@
     "name": "@that-simple/dotbrain",
     "version": "1.1.0",
     "type": "module",
-    "description": "An open framework for working with AI agents in a code repository: lint, index and init for its brain.",
+    "description": "An open framework for working with AI agents (vibecoding), complete from start to finish, with a person in the loop: lint, index and init for its brain.",
     "license": "MIT",
     "repository": {
         "type": "git",
