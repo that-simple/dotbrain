@@ -19,7 +19,7 @@ The list of documents is generated from their `description` ([decision](decision
 <!-- Generated from document frontmatter. Do not edit by hand; regenerate on conflict. -->
 
 - [risks.md](risks.md): Risks of the framework (overengineering, drifting from practice, agent obedience, AI tools, parallel work) and ways to mitigate them.
-- [roadmap.md](roadmap.md): Phases from dogfooding to the MVP, that is version 1.0, and the gate with its passing conditions; what is outside 1.0.
+- [roadmap.md](roadmap.md): Phases from dogfooding to the MVP, that is version 1.0, and the gate with its passing conditions; the MVP is done; what is outside 1.0.
 
 `architecture/`:
 

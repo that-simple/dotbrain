@@ -4,7 +4,7 @@ An open framework for working with AI agents in a code repository.
 
 Its core is the project's **brain**, a `.brain/` directory: the single source of truth for agents and people. Decisions are made in it before the work, knowledge about the project lives in it, and the work is planned in it as steps a person agrees. Agents and people work with it by one contract, and changes to the brain go through review together with the code.
 
-> **Status:** dotbrain 1.0: the specification 1.0.0 (tag `spec-v1.0.0`) and the npm package `@that-simple/dotbrain@1.1.0`. Details in the [Status](#status) section.
+> **Status:** dotbrain 1.0: the specification 1.0.0 (tag `spec-v1.0.0`) and the npm package `@that-simple/dotbrain@1.1.0`. So far it has been checked live only with Claude Code.
 
 ## How it works
 
@@ -88,6 +88,8 @@ Answer keys:
 
 ## Contents of the repository
 
+This repository is not a template: it documents the framework, and a brain is set up with the starter procedure or `init` ([decision](.brain/decisions/tooling/2026-11-17-no-repository-template.md)).
+
 | Directory | What it contains |
 | --- | --- |
 | [`spec/`](spec/README.md) | The specification (normative) and the [conformance suite](spec/conformance/README.md) for every implementation |
@@ -117,12 +119,6 @@ The test of the package ([`tools/test/package.test.ts`](tools/test/package.test.
 In Claude Code the checks are run by the `Stop` hook from [`.claude/settings.json`](.claude/settings.json). A brain set up with the starter template gets its own `Stop` hook ([`templates/claude-settings.json`](templates/claude-settings.json)), which runs `npx --yes @that-simple/dotbrain@1.1.0 lint` when the brain has changed; `1.1.0` is the version of the package to write into it when the brain is set up without `init`. The [`brain-review`](.claude/agents/brain-review.md) subagent reviews a change against the brain before a step is closed, before a branch is merged into `main` and before a commit directly to `main`.
 
 The conformance cases are built by [`tools/conformance/build-cases.ts`](tools/conformance/build-cases.ts). After changing a case, or a change of the specification that changes the views, the suite is built again (`npm run build-cases`) and the differences are reviewed. The suite itself does not depend on the script: every implementation is checked against the files in `spec/conformance/`.
-
-## Status
-
-dotbrain 1.0 is the MVP ([roadmap](.brain/roadmap.md)): the core specification, the agent contract with adapters, the rules for parallel work, the starter template, `init`, `lint` and `index`, and `dotbrain lint` run by the agent. The specification 1.0.0 is at the tag `spec-v1.0.0` of this repository, and the tools in the npm package `@that-simple/dotbrain@1.1.0`. This repository is not a template: it documents the framework, and a brain is set up with the starter procedure or `init` ([decision](.brain/decisions/tooling/2026-11-17-no-repository-template.md)).
-
-The Simplicity gate has passed: a pilot in a project outside dotbrain keeps a brain in Polish, a language other than this brain, which is in English. So far the framework has been checked live only with Claude Code.
 
 ## License
 

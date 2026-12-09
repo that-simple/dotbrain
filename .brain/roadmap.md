@@ -1,9 +1,9 @@
 ---
-description: "Phases from dogfooding to the MVP, that is version 1.0, and the gate with its passing conditions; what is outside 1.0."
+description: "Phases from dogfooding to the MVP, that is version 1.0, and the gate with its passing conditions; the MVP is done; what is outside 1.0."
 ---
 # Roadmap
 
-First the simplest version that works in one code repository without tools. The MVP is version 1.0, released as the `1.0.0` package; we do not plan phases after the MVP ([decision](decisions/repository/2026-11-17-mvp-is-1-0.md)). dotbrain works only in a code repository ([decision](decisions/model/2026-11-05-code-repository-only.md)). Dates will be added when it is known who works on the project and for how long. Phases are split into steps in `steps/` ([README.md](README.md)).
+First the simplest version that works in one code repository without tools. The MVP is version 1.0, released as the `1.0.0` package; we do not plan phases after the MVP ([decision](decisions/repository/2026-11-17-mvp-is-1-0.md)). The MVP is done: further work is releases of the package by semver and steps taken when someone needs them ([decision](decisions/repository/2026-12-09-mvp-done.md)). dotbrain works only in a code repository ([decision](decisions/model/2026-11-05-code-repository-only.md)). Dates will be added when it is known who works on the project and for how long. Phases are split into steps in `steps/` ([README.md](README.md)).
 
 ## Phases
 
