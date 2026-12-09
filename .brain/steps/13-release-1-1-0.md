@@ -1,12 +1,12 @@
 ---
-status: in-progress
+status: done
 assignee: [user:dkowcun]
 description: "`@that-simple/dotbrain@1.1.0` is on npm with Conventional Commits in the starter from step 12, tagged `v1.1.0` on `main`; the specification stays at 1.0.0."
 ---
 # Step 13: release 1.1.0
 
 <!-- BEGIN:dotbrain status -->
-Status: `in-progress` · Assignee: user:dkowcun
+Status: `done` · Assignee: user:dkowcun
 <!-- END:dotbrain status -->
 
 Step [12](12-starter-conventional-commits.md) added the question on Conventional Commits to `init` and the starter procedure without changing the specification, and is on `main`; the published package `1.0.1` does not have it (conversation of the owner with the agent, 2026-11-26).
@@ -58,3 +58,4 @@ People who run `init` from npm are asked whether commits follow Conventional Com
 ## Log
 
 - 2026-11-26: Stage 1, ready for release. `package.json` and `package-lock.json` have the version `1.1.0`; `README.md` names the package `1.1.0` in its status and its Status section, the tarball `that-simple-dotbrain-1.1.0.tgz`, and `1.1.0` as the version of the hook of a setup without `init`. [tooling-and-distribution.md](../architecture/tooling-and-distribution.md) names the current version `1.1.0` with step 12, and [roadmap.md](../roadmap.md) names this step. The open question is answered: `README.md` gets no note on answers files from before step 12, as the owner accepted with the plan of this stage. `1.0.1` is left only where it names the history (step 11 and the examples in decisions). Checked: `npm run check` (54 tests including the test of the package, the conformance cases unchanged), and the tarball from `npm pack` installed into a temporary directory: `init --yes` in an empty repository writes `@that-simple/dotbrain@1.1.0 lint` into `.claude/settings.json`, `spec: 1.0.0` into `.brain/README.md` and `.brain/decisions/process/<date>-conventional-commits.md` with its rule in `CLAUDE.md`, with `lint` and `index --check` passing; `init --yes --conventional-commits=no` writes no such decision and no such rule, with `lint` and `index --check` passing.
+- 2026-12-09: Stage 2, the publication. After the merge of pull request #3, on `main` at its merge commit `37213c5` with the version `1.1.0`: `npm run check` passes (54 tests) and `npm pack --dry-run` lists `@that-simple/dotbrain@1.1.0`, 71 files. The review against the brain (`brain-review` subagent) before the merge found no discrepancy. The annotated tag `v1.1.0` is set on the release commit `f3be846` and pushed (criterion 3). The owner ran `npm publish`; npm reported the package as being processed, and `1.1.0` became `latest` in the registry about two minutes later (criterion 2). From the registry, `npx --yes @that-simple/dotbrain@1.1.0` in an empty repository: `init --yes` writes `@that-simple/dotbrain@1.1.0 lint` into the hook, `spec: 1.0.0` into the manifest and `.brain/decisions/process/<date>-conventional-commits.md` with its rule in `CLAUDE.md`, and `lint` and `index --check` pass; `init --yes --conventional-commits=no` writes no such decision and no such rule, and `lint` and `index --check` pass. The specification stays at `1.0.0`, without a new `spec-v` tag. The step is done.
