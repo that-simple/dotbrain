@@ -5,6 +5,11 @@ description: "Decisions: Proposed, Accepted, Rejected, Superseded"
 
 <!-- Generated from decision frontmatter. Do not edit by hand; regenerate on conflict. -->
 
+## Proposed
+
+- [A person approves every decision and step; the owner is optional](model/2026-12-14-approver-person.md): Does every decision and every step name in `approver` the person who approves it, checked by `lint`, so that the owner of the brain may be a person, a role, an organization or nobody?
+- [An optional description of the project in the starter](setup/2026-12-14-optional-project-description.md): Is the description of the project optional in `init` and the starter procedure, with the agent writing it from the code when it finishes the setup?
+
 ## Accepted
 
 - [Agent contract](agents/2026-10-28-agent-contract.md): The core of the contract (the brain binds, decision before the work, open decisions are resolved by a person), extended with language, conflicts, content and work in a code repository. (2026-10-28)

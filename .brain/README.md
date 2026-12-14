@@ -49,6 +49,8 @@ The list of documents is generated from their `description` ([decision](decision
 - [11-release-1-0-1.md](steps/11-release-1-0-1.md): `@that-simple/dotbrain@1.0.1` is on npm with the fixes of steps 9 and 10, tagged `v1.0.1` on `main`; the specification stays at 1.0.0. (`done`)
 - [12-starter-conventional-commits.md](steps/12-starter-conventional-commits.md): A brain set up by `init` or by the starter procedure has, by default, a decision with `apply: always` on Conventional Commits in its managed block; with the answer `no` it has none. (`done`)
 - [13-release-1-1-0.md](steps/13-release-1-1-0.md): `@that-simple/dotbrain@1.1.0` is on npm with Conventional Commits in the starter from step 12, tagged `v1.1.0` on `main`; the specification stays at 1.0.0. (`done`)
+- [14-optional-project-description.md](steps/14-optional-project-description.md): The description of the project is optional in `init` and the starter procedure: with no answer, the agent writes it from the code when it finishes the setup, and the person confirms it. (`draft`)
+- [15-approver-and-optional-owner.md](steps/15-approver-and-optional-owner.md): Specification 2.0.0: every decision and step names in `approver` the person who approves it, and `lint` checks it; the owner of the brain may be a person, a role, an organization or nobody, also in `init`. (`draft`)
 <!-- END:dotbrain index -->
 
 ## Steps
